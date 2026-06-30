@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="c-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00d2c6"/><stop offset="0.5" stop-color="#00a3b4"/><stop offset="1" stop-color="#014d63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#c-sea)"/>
+  <g fill="#ffffff" opacity=".18"><polygon points="0,0 220,0 120,640 0,640"/><polygon points="380,0 520,0 460,640 360,640"/><polygon points="760,0 900,0 980,640 840,640"/></g>
+  <path d="M0 520 Q250 470 500 520 T1000 510 V640 H0 Z" fill="#f3e2a9"/>
+  <g fill="#ff7e79">
+    <path d="M180 530 Q150 430 180 380 Q210 430 200 530 Z"/>
+    <path d="M150 530 Q120 450 150 410 Q170 460 165 530 Z"/>
+    <path d="M210 530 Q240 450 215 410 Q200 470 205 530 Z"/>
+  </g>
+  <g fill="#ffb27a">
+    <path d="M780 530 Q760 440 790 400 Q820 450 805 530 Z"/>
+    <path d="M810 530 Q850 460 825 420 Q805 470 800 530 Z"/>
+  </g>
+  <g fill="#9c5cff" opacity=".9"><circle cx="500" cy="500" r="22"/><circle cx="470" cy="488" r="16"/><circle cx="530" cy="490" r="18"/><circle cx="500" cy="470" r="14"/></g>
+  <g fill="#ffd23f"><ellipse cx="620" cy="260" rx="26" ry="16"/><polygon points="594,260 568,244 568,276" /></g>
+  <circle cx="611" cy="256" r="3" fill="#333"/>
+  <g fill="#ff9f43"><ellipse cx="360" cy="200" rx="20" ry="13"/><polygon points="380,200 400,188 400,212"/></g>
+  <circle cx="352" cy="197" r="2.6" fill="#333"/>
+  <g fill="#ffffff" opacity=".7"><circle cx="300" cy="160" r="6"/><circle cx="320" cy="120" r="4"/><circle cx="700" cy="180" r="7"/><circle cx="720" cy="140" r="4"/></g>
+</svg>

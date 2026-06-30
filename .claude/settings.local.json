@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST https://api.osv.dev/v1/query -d '{\"package\":{\"name\":\"esbuild\",\"ecosystem\":\"npm\"},\"version\":\"0.27.7\"}')",
+      "Bash(curl -s -X POST https://api.osv.dev/v1/query -d '{\"package\":{\"name\":\"xlsx\",\"ecosystem\":\"npm\"},\"version\":\"0.20.3\"}')"
+    ]
+  }
+}

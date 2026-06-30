@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b0a0a"/><stop offset="0.55" stop-color="#6b1d12"/><stop offset="1" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="v-lava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff27a"/><stop offset="1" stop-color="#ff5722"/>
+    </linearGradient>
+    <radialGradient id="v-glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#v-sky)"/>
+  <g fill="#3a1410" opacity=".85">
+    <ellipse cx="180" cy="150" rx="110" ry="34"/><ellipse cx="780" cy="120" rx="130" ry="38"/>
+  </g>
+  <ellipse cx="500" cy="250" rx="340" ry="200" fill="url(#v-glow)"/>
+  <path d="M180 640 L420 250 Q500 200 580 250 L820 640 Z" fill="#2a1512"/>
+  <path d="M420 250 Q500 210 580 250 L548 300 Q500 280 452 300 Z" fill="url(#v-lava)"/>
+  <path d="M470 268 Q500 255 530 268 L520 640 L480 640 Z" fill="url(#v-lava)" opacity=".9"/>
+  <path d="M455 290 Q470 360 440 430 Q425 500 450 640 L410 640 Q400 480 420 380 Z" fill="#ff6b35" opacity=".85"/>
+  <g fill="#ffce5c">
+    <circle cx="500" cy="210" r="7"/><circle cx="470" cy="225" r="5"/><circle cx="535" cy="222" r="6"/>
+    <circle cx="455" cy="200" r="4"/><circle cx="552" cy="200" r="4"/>
+  </g>
+  <path d="M0 560 Q250 520 500 560 T1000 560 V640 H0 Z" fill="#1c0c0a"/>
+</svg>

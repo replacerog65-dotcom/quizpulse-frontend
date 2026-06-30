@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g-bg" cx="55%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#3d1466"/><stop offset="0.5" stop-color="#1a0a3a"/><stop offset="1" stop-color="#0a0420"/>
+    </radialGradient>
+    <radialGradient id="g-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff4ff"/><stop offset="0.4" stop-color="#c39bff"/><stop offset="1" stop-color="#6a1b9a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-neb" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5ca8" stop-opacity=".6"/><stop offset="1" stop-color="#ff5ca8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#g-bg)"/>
+  <ellipse cx="300" cy="200" rx="260" ry="160" fill="url(#g-neb)"/>
+  <ellipse cx="780" cy="470" rx="240" ry="150" fill="url(#g-neb)" opacity=".7"/>
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="2.2"/><circle cx="260" cy="60" r="1.6"/><circle cx="420" cy="110" r="2.6"/><circle cx="600" cy="70" r="1.8"/><circle cx="760" cy="120" r="2.2"/><circle cx="900" cy="80" r="1.6"/>
+    <circle cx="160" cy="420" r="2"/><circle cx="340" cy="540" r="2.4"/><circle cx="520" cy="500" r="1.6"/><circle cx="700" cy="560" r="2.2"/><circle cx="880" cy="520" r="1.8"/>
+    <circle cx="80" cy="300" r="1.6"/><circle cx="940" cy="320" r="2.2"/><circle cx="500" cy="300" r="1.4"/>
+  </g>
+  <g transform="translate(500 320) rotate(-24)">
+    <ellipse rx="300" ry="120" fill="none" stroke="#b98cff" stroke-width="22" stroke-opacity=".22"/>
+    <ellipse rx="220" ry="86" fill="none" stroke="#d6b8ff" stroke-width="18" stroke-opacity=".3"/>
+    <ellipse rx="140" ry="52" fill="none" stroke="#eedcff" stroke-width="14" stroke-opacity=".4"/>
+    <circle r="70" fill="url(#g-core)"/>
+  </g>
+  <g fill="#fff7ff"><path d="M180 150 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z"/><path d="M820 240 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z"/></g>
+</svg>

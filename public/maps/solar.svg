@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="so-bg" cx="18%" cy="50%" r="90%">
+      <stop offset="0" stop-color="#3a2a7a"/><stop offset="0.5" stop-color="#1a1040"/><stop offset="1" stop-color="#0a0420"/>
+    </radialGradient>
+    <radialGradient id="so-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset="0.6" stop-color="#ffb13f"/><stop offset="1" stop-color="#ff7a1a"/>
+    </radialGradient>
+    <radialGradient id="so-p1" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#7fd1ff"/><stop offset="1" stop-color="#2a6fb0"/></radialGradient>
+    <radialGradient id="so-p2" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9f6e"/><stop offset="1" stop-color="#b04a2a"/></radialGradient>
+    <radialGradient id="so-p3" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe0a3"/><stop offset="1" stop-color="#c89a4a"/></radialGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#so-bg)"/>
+  <g fill="#ffffff">
+    <circle cx="520" cy="80" r="2"/><circle cx="640" cy="140" r="1.6"/><circle cx="760" cy="60" r="2.4"/><circle cx="880" cy="120" r="1.8"/>
+    <circle cx="700" cy="520" r="2"/><circle cx="840" cy="470" r="2.4"/><circle cx="950" cy="560" r="1.8"/><circle cx="560" cy="560" r="1.6"/><circle cx="930" cy="260" r="2"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".14">
+    <ellipse cx="120" cy="320" rx="300" ry="230"/><ellipse cx="120" cy="320" rx="450" ry="345"/><ellipse cx="120" cy="320" rx="600" ry="450"/>
+  </g>
+  <circle cx="120" cy="320" r="150" fill="url(#so-sun)"/>
+  <circle cx="120" cy="320" r="200" fill="#ffb13f" opacity=".18"/>
+  <circle cx="404" cy="180" r="26" fill="url(#so-p1)"/>
+  <circle cx="560" cy="540" r="34" fill="url(#so-p2)"/>
+  <g transform="translate(720 240)">
+    <circle r="40" fill="url(#so-p3)"/>
+    <ellipse rx="74" ry="20" fill="none" stroke="#e7c887" stroke-width="7" transform="rotate(-18)"/>
+  </g>
+</svg>

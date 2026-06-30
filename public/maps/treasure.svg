@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="t-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aee9ff"/><stop offset="1" stop-color="#e9f9ff"/>
+    </linearGradient>
+    <linearGradient id="t-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13a89e"/><stop offset="1" stop-color="#0a6e8c"/>
+    </linearGradient>
+    <radialGradient id="t-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffd23f"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="640" fill="url(#t-sky)"/>
+  <circle cx="835" cy="120" r="58" fill="url(#t-sun)"/>
+  <circle cx="835" cy="120" r="90" fill="#ffe79c" opacity=".25"/>
+  <g fill="#ffffff" opacity=".85">
+    <ellipse cx="220" cy="120" rx="70" ry="26"/><ellipse cx="270" cy="105" rx="55" ry="24"/>
+    <ellipse cx="560" cy="80" rx="60" ry="22"/><ellipse cx="610" cy="92" rx="45" ry="20"/>
+  </g>
+  <rect y="360" width="1000" height="280" fill="url(#t-sea)"/>
+  <path d="M0 380 Q250 360 500 380 T1000 380 V420 H0 Z" fill="#19c2b4" opacity=".5"/>
+  <path d="M300 470 Q500 410 720 470 Q760 560 700 600 L320 600 Q260 560 300 470 Z" fill="#f2dca0"/>
+  <path d="M300 470 Q500 410 720 470 Q710 490 500 470 Q330 470 300 470 Z" fill="#fbe9bd"/>
+  <g stroke="#7a4a1d" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M470 470 Q455 410 460 380"/><path d="M560 470 Q575 415 575 385"/>
+  </g>
+  <g fill="#2e7d32">
+    <path d="M460 378 Q420 360 392 372 Q428 372 460 388 Z"/><path d="M460 378 Q500 360 528 372 Q492 372 460 388 Z"/>
+    <path d="M460 378 Q448 342 470 320 Q470 358 466 384 Z"/>
+    <path d="M575 384 Q535 366 507 378 Q543 378 575 394 Z"/><path d="M575 384 Q615 366 643 378 Q607 378 575 394 Z"/>
+    <path d="M575 384 Q563 348 585 326 Q585 364 581 390 Z"/>
+  </g>
+  <g transform="translate(490 520)">
+    <rect x="-34" y="-6" width="68" height="42" rx="6" fill="#8a5a2b"/>
+    <path d="M-34 -6 Q0 -34 34 -6 Z" fill="#a9712f"/>
+    <rect x="-38" y="6" width="76" height="10" fill="#caa15a"/>
+    <circle cx="0" cy="14" r="6" fill="#ffd23f"/>
+  </g>
+</svg>

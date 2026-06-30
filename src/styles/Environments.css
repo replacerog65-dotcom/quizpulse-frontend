@@ -1,0 +1,690 @@
+/* ============================================================
+   Environments.css — Real illustrated scene environments
+   with CSS-drawn scenery and animations
+   ============================================================ */
+
+/* ══ BASE SHELL ══════════════════════════════════════════════ */
+.env-shell {
+  position: fixed; inset: 0; overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🏫  CLASSROOM  — Real school classroom
+══════════════════════════════════════════════════════════════ */
+.env-classroom {
+  background: linear-gradient(180deg, #F0F4FF 0%, #E8EFFF 100%);
+}
+.env-classroom .env-bg {
+  position: absolute; inset: 0;
+  /* Back wall */
+  background:
+    /* Ceiling border */ linear-gradient(180deg, #BEC8E0 0%, #BEC8E0 5%, transparent 5%),
+    /* Wall */           linear-gradient(180deg, transparent 5%, #F5F0E8 5%, #F5F0E8 68%, transparent 68%),
+    /* Floor */          linear-gradient(180deg, transparent 68%, #C4956A 68%, #D4A57A 100%);
+}
+/* Chalkboard */
+.env-classroom .chalkboard {
+  position: absolute; top: 8%; left: 50%; transform: translateX(-50%);
+  width: 55%; height: 28%; background: #2D5A27; border-radius: 4px;
+  border: 12px solid #8B6340; box-shadow: inset 0 0 20px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
+}
+.env-classroom .chalkboard::before {
+  content: 'Welcome to GamifiedQuiz! 🎓';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: 'Lexend', sans-serif; font-size: clamp(10px,1.8vw,18px); font-weight: 700;
+  color: rgba(255,255,255,.85); white-space: nowrap; letter-spacing: .05em;
+}
+.env-classroom .chalkboard::after {
+  content: ''; position: absolute; bottom: -20px; left: 0; right: 0; height: 16px;
+  background: #8B6340; border-radius: 0 0 4px 4px;
+}
+/* Windows */
+.env-classroom .window {
+  position: absolute; top: 10%; width: 11%; height: 22%;
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E2F5 60%, #c8a870 60%, #c8a870 100%);
+  border: 6px solid #8B6340; border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+.env-classroom .window::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 4px; height: 100%;
+  background: #8B6340; transform: translateX(-50%);
+}
+.env-classroom .window::after {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 4px;
+  background: #8B6340;
+}
+.env-classroom .window-l { left: 2%; }
+.env-classroom .window-r { right: 2%; }
+/* Desks */
+.env-classroom .desks {
+  position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%);
+  width: 80%; height: 18%; display: flex; align-items: flex-end; gap: 3%;
+}
+.env-classroom .desk {
+  flex: 1; height: 60%; background: #C4956A; border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 0 #8B6340, 0 8px 16px rgba(0,0,0,.2);
+  position: relative;
+}
+.env-classroom .desk::after {
+  content: ''; position: absolute; bottom: -16px; left: 30%; width: 14%;
+  height: 16px; background: #8B6340; border-radius: 0 0 3px 3px;
+}
+/* Floor tiles */
+.env-classroom .floor {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 18%;
+  background: repeating-linear-gradient(90deg, #C4956A 0, #C4956A 48%, #B08040 48%, #B08040 50%, #C4956A 50%);
+  background-size: 80px 100%;
+}
+/* Light rays from window */
+.env-classroom .light-ray {
+  position: absolute; top: 10%; width: 60px; height: 70%;
+  background: linear-gradient(180deg, rgba(255,255,200,.15), transparent);
+  animation: lightRay 4s ease-in-out infinite alternate;
+}
+.env-classroom .light-ray-l { left: 13%; transform: skewX(10deg); animation-delay: 0s; }
+.env-classroom .light-ray-r { right: 13%; transform: skewX(-10deg); animation-delay: 2s; }
+@keyframes lightRay { 0%{opacity:.3;transform:skewX(8deg)} 100%{opacity:.7;transform:skewX(14deg)} }
+
+/* Dust particles in classroom */
+.env-classroom .dust {
+  position: absolute; width: 4px; height: 4px; background: rgba(255,255,220,.6);
+  border-radius: 50%; animation: dustFloat 8s ease-in-out infinite;
+}
+@keyframes dustFloat { 0%{transform:translate(0,0);opacity:0} 20%{opacity:.8} 80%{opacity:.6} 100%{transform:translate(30px,-80px);opacity:0} }
+
+/* ══════════════════════════════════════════════════════════════
+   🏛️  TEMPLE  — Ancient Asian temple
+══════════════════════════════════════════════════════════════ */
+.env-temple {
+  background: linear-gradient(180deg, #FF6B3D 0%, #FF8C42 30%, #FFB347 60%, #2D1810 60%, #3D2215 100%);
+}
+.env-temple .env-bg { position: absolute; inset: 0; }
+/* Sky with sunset clouds */
+.env-temple .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 60%;
+  background: linear-gradient(180deg, #C0392B 0%, #E67E22 35%, #F39C12 60%, #F8D776 100%);
+}
+/* Sun */
+.env-temple .sun {
+  position: absolute; top: 8%; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 80px; background: radial-gradient(circle, #FFF9C4, #FFD700 40%, #FF8C00);
+  border-radius: 50%; box-shadow: 0 0 60px 20px rgba(255,200,0,.4);
+  animation: sunGlow 3s ease-in-out infinite alternate;
+}
+@keyframes sunGlow { 0%{box-shadow:0 0 40px 10px rgba(255,200,0,.3)} 100%{box-shadow:0 0 80px 30px rgba(255,150,0,.5)} }
+/* Temple roof */
+.env-temple .roof {
+  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 0;
+  border-left: 25vw solid transparent;
+  border-right: 25vw solid transparent;
+  border-bottom: 12vw solid #8B0000;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.5));
+}
+.env-temple .roof-2 {
+  top: 28%; border-bottom-color: #6B0000;
+  border-left-width: 28vw; border-right-width: 28vw; border-bottom-width: 8vw;
+}
+/* Temple body */
+.env-temple .temple-body {
+  position: absolute; top: 36%; left: 50%; transform: translateX(-50%);
+  width: 45%; height: 30%;
+  background: linear-gradient(180deg, #8B4513 0%, #6B3410 100%);
+  border: 6px solid #4A2510;
+}
+/* Temple door */
+.env-temple .door {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 18%; height: 55%; background: #1a0a00; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  border: 4px solid #8B6240;
+}
+/* Temple columns */
+.env-temple .col {
+  position: absolute; top: 36%; width: 4%; height: 30%; background: linear-gradient(90deg, #8B4513, #C4703A, #8B4513);
+  border-radius: 4px 4px 0 0;
+}
+.env-temple .col-l { left: 10%; }
+.env-temple .col-r { right: 10%; }
+/* Lanterns */
+.env-temple .lantern {
+  position: absolute; width: 30px; height: 40px;
+  background: radial-gradient(ellipse, #FF4444, #CC0000);
+  border-radius: 40% 40% 50% 50%; box-shadow: 0 0 20px rgba(255,80,0,.6);
+  animation: lanternSwing 3s ease-in-out infinite alternate;
+}
+.env-temple .lantern::after {
+  content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 12px; background: #FFD700;
+}
+.env-temple .lantern-l { top: 32%; left: 18%; animation-direction: alternate; }
+.env-temple .lantern-r { top: 32%; right: 18%; animation-direction: alternate-reverse; }
+@keyframes lanternSwing { 0%{transform:rotate(-8deg)} 100%{transform:rotate(8deg)} }
+/* Stone path */
+.env-temple .path {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 20%; height: 32%;
+  background: repeating-linear-gradient(0deg, #7A6A5A 0, #7A6A5A 14px, #6A5A4A 14px, #6A5A4A 16px);
+  border-radius: 4px 4px 0 0;
+}
+/* Cherry blossoms */
+.env-temple .petal {
+  position: absolute; width: 8px; height: 8px; background: #FFB7C5; border-radius: 50% 0 50% 0;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+/* Ground */
+.env-temple .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 32%; background: linear-gradient(180deg, #2D1810, #1A0F08); }
+
+/* ══════════════════════════════════════════════════════════════
+   🎖️  MILITARY  — Tactical military camp
+══════════════════════════════════════════════════════════════ */
+.env-military {
+  background: #1a2a0a;
+}
+.env-military .env-bg { position: absolute; inset: 0; }
+/* Sky */
+.env-military .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 55%;
+  background: linear-gradient(180deg, #0a1505 0%, #1a2a0a 50%, #2a3a15 100%);
+}
+/* Stars */
+.env-military .star-field {
+  position: absolute; top: 0; left: 0; right: 0; height: 55%;
+  background-image: radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 12%, rgba(255,255,255,.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 28%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 40%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 55% 5%, rgba(255,255,255,.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 45%, rgba(255,255,255,.5) 0%, transparent 100%);
+}
+/* Moon */
+.env-military .moon {
+  position: absolute; top: 8%; right: 15%; width: 50px; height: 50px;
+  background: radial-gradient(circle, #E8E0C0, #C8B870);
+  border-radius: 50%; box-shadow: 0 0 20px rgba(200,184,112,.4);
+}
+/* Tent */
+.env-military .tent {
+  position: absolute; bottom: 32%; left: 8%;
+  width: 0; height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom: 140px solid #3A5A1A;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.5));
+}
+.env-military .tent::after {
+  content: ''; position: absolute; top: 60px; left: -80px;
+  width: 160px; height: 80px; background: #2A4A10;
+  border-radius: 0 0 8px 8px;
+}
+/* Watchtower */
+.env-military .tower {
+  position: absolute; bottom: 30%; right: 6%;
+  width: 50px; height: 90px; background: #5A4A2A;
+  border: 2px solid #3A3020;
+}
+.env-military .tower-top {
+  position: absolute; bottom: 85%; right: 6%; width: 70px; height: 30px;
+  background: #4A3A1A; margin-left: -10px; border: 2px solid #3A3020;
+}
+/* Sandbags */
+.env-military .sandbag-row {
+  position: absolute; bottom: 30%; left: 30%; display: flex; gap: 4px;
+}
+.env-military .sandbag {
+  width: 40px; height: 22px; background: radial-gradient(ellipse, #8B7355, #6B5535);
+  border-radius: 50%; border: 2px solid #5A4425;
+}
+/* Barbed wire */
+.env-military .wire {
+  position: absolute; bottom: 29%; left: 0; right: 0; height: 8px;
+  background: repeating-linear-gradient(90deg, #555 0, #555 10px, transparent 10px, transparent 15px),
+    repeating-linear-gradient(90deg, transparent 0, transparent 7px, #666 7px, #666 9px, transparent 9px, transparent 15px);
+}
+/* Ground with camo pattern */
+.env-military .ground {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 32%;
+  background: linear-gradient(180deg, #2A4A10 0%, #1A3A08 40%, #253015 100%);
+}
+/* Spotlight */
+.env-military .spotlight {
+  position: absolute; top: 0; width: 200px; height: 60%;
+  background: linear-gradient(180deg, rgba(255,255,200,.08), transparent);
+  animation: spotlightSweep 6s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.env-military .spotlight-1 { left: 20%; }
+.env-military .spotlight-2 { right: 20%; animation-direction: alternate-reverse; }
+@keyframes spotlightSweep { 0%{transform:skewX(-15deg);opacity:.6} 100%{transform:skewX(15deg);opacity:.3} }
+/* Fire */
+.env-military .fire {
+  position: absolute; font-size: 32px;
+  animation: flicker .6s ease-in-out infinite alternate;
+}
+@keyframes flicker { 0%{transform:scale(1) rotate(-3deg)} 100%{transform:scale(1.15) rotate(3deg)} }
+.env-military .fire-1 { bottom: 32%; left: 45%; }
+.env-military .fire-2 { bottom: 32%; left: 52%; }
+
+/* ══════════════════════════════════════════════════════════════
+   🚀  SPACE  — Outer space with planets
+══════════════════════════════════════════════════════════════ */
+.env-space {
+  background: radial-gradient(ellipse at 50% 0%, #0a0540 0%, #000510 50%, #000210 100%);
+}
+.env-space .env-bg { position: absolute; inset: 0; }
+/* Star field */
+.env-space .stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 5% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 25%, rgba(255,255,255,.8), transparent),
+    radial-gradient(2px 2px at 18% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 72%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 30% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 40%, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 42% 85%, rgba(255,255,255,.6), transparent),
+    radial-gradient(2px 2px at 48% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 62%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 62% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 68% 48%, rgba(255,255,255,.7), transparent),
+    radial-gradient(2px 2px at 75% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 22%, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 92% 35%, #fff, transparent),
+    radial-gradient(1px 1px at 96% 70%, rgba(255,255,255,.8), transparent);
+  animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle { 0%{opacity:.7} 100%{opacity:1} }
+/* Milky way */
+.env-space .milky-way {
+  position: absolute; top: 0; left: -10%; right: -10%; height: 100%;
+  background: radial-gradient(ellipse 80% 30% at 50% 30%, rgba(100,80,200,.12), transparent);
+}
+/* Large planet */
+.env-space .planet-big {
+  position: absolute; top: 5%; right: 8%; width: 120px; height: 120px;
+  background: radial-gradient(circle at 35% 35%, #7B68EE, #483D8B 60%, #2E1B6B);
+  border-radius: 50%; box-shadow: 0 0 40px rgba(100,80,200,.4);
+  animation: planetRotate 20s linear infinite;
+}
+.env-space .planet-big::before {
+  content: ''; position: absolute; inset: -10px;
+  border: 18px solid transparent; border-top-color: rgba(138,120,220,.4);
+  border-radius: 50%; transform: rotateX(75deg) rotateZ(20deg);
+}
+@keyframes planetRotate { 0%{box-shadow:0 0 40px rgba(100,80,200,.4)} 50%{box-shadow:0 0 60px rgba(130,100,255,.6)} 100%{box-shadow:0 0 40px rgba(100,80,200,.4)} }
+/* Small planet */
+.env-space .planet-sm {
+  position: absolute; top: 15%; left: 5%; width: 60px; height: 60px;
+  background: radial-gradient(circle at 35% 35%, #E8A020, #C06010 60%, #804010);
+  border-radius: 50%; box-shadow: 0 0 20px rgba(200,120,30,.4);
+}
+/* Saturn ring planet */
+.env-space .saturn {
+  position: absolute; top: 60%; right: 5%; width: 70px; height: 70px;
+  background: radial-gradient(circle at 35% 35%, #D4C090, #9A8060);
+  border-radius: 50%;
+}
+.env-space .saturn::after {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotateX(75deg);
+  width: 110px; height: 110px; border: 10px solid rgba(180,150,100,.5);
+  border-radius: 50%;
+}
+/* Asteroid */
+.env-space .asteroid {
+  position: absolute; background: #5A4A3A; border-radius: 40% 60% 50% 55%;
+  animation: asteroidFloat 12s linear infinite;
+}
+@keyframes asteroidFloat { 0%{transform:translate(-10vw,-5vh) rotate(0deg)} 100%{transform:translate(110vw,20vh) rotate(360deg)} }
+.env-space .ast-1 { width:20px; height:14px; top:20%; animation-duration:18s; animation-delay:-6s; }
+.env-space .ast-2 { width:12px; height:8px; top:45%; animation-duration:25s; animation-delay:-12s; }
+/* Rocket */
+.env-space .rocket {
+  position: absolute; font-size: 40px;
+  animation: rocketFly 12s linear infinite;
+}
+@keyframes rocketFly { 0%{transform:translate(-10vw,80vh) rotate(-30deg)} 100%{transform:translate(110vw,-20vh) rotate(-30deg)} }
+.env-space .rocket { bottom: 20%; animation-delay: -4s; }
+/* Nebula glow */
+.env-space .nebula {
+  position: absolute; border-radius: 50%; filter: blur(40px); opacity:.12;
+  animation: nebulaGlow 5s ease-in-out infinite alternate;
+}
+@keyframes nebulaGlow { 0%{opacity:.08} 100%{opacity:.18} }
+.env-space .neb-1 { width:300px; height:200px; top:10%; left:20%; background:#8B4DD4; }
+.env-space .neb-2 { width:250px; height:180px; bottom:20%; right:15%; background:#4D8BD4; }
+
+/* ══════════════════════════════════════════════════════════════
+   🌊  OCEAN  — Underwater deep ocean
+══════════════════════════════════════════════════════════════ */
+.env-ocean {
+  background: linear-gradient(180deg, #001830 0%, #002848 30%, #003860 60%, #004878 100%);
+}
+.env-ocean .env-bg { position: absolute; inset: 0; }
+/* Water surface */
+.env-ocean .surface {
+  position: absolute; top: 0; left: 0; right: 0; height: 15%;
+  background: linear-gradient(180deg, #0066AA 0%, #004880 100%);
+  animation: surfaceWave 4s ease-in-out infinite;
+}
+.env-ocean .surface::after {
+  content: ''; position: absolute; bottom: -10px; left: -20%; right: -20%; height: 20px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, #0077BB, transparent);
+  animation: waveUndulate 3s ease-in-out infinite alternate;
+}
+@keyframes surfaceWave { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.05)} }
+@keyframes waveUndulate { 0%{transform:translateX(-5%)} 100%{transform:translateX(5%)} }
+/* Light rays */
+.env-ocean .ray {
+  position: absolute; top: 5%; width: 40px; height: 70%;
+  background: linear-gradient(180deg, rgba(100,200,255,.18), transparent);
+  animation: rayShimmer 4s ease-in-out infinite alternate;
+  border-radius: 50%;
+}
+@keyframes rayShimmer { 0%{opacity:.5;transform:skewX(-5deg) scaleX(.8)} 100%{opacity:.9;transform:skewX(5deg) scaleX(1.2)} }
+.env-ocean .ray-1 { left:10%; animation-delay:0s; }
+.env-ocean .ray-2 { left:25%; animation-delay:.5s; }
+.env-ocean .ray-3 { left:55%; animation-delay:1s; }
+.env-ocean .ray-4 { left:75%; animation-delay:1.5s; }
+/* Coral reef */
+.env-ocean .coral {
+  position: absolute; bottom: 8%; font-size: clamp(24px,4vw,44px);
+  animation: coralSway 3s ease-in-out infinite alternate;
+}
+@keyframes coralSway { 0%{transform:rotate(-5deg) translateY(0)} 100%{transform:rotate(5deg) translateY(-4px)} }
+/* Fish */
+.env-ocean .fish {
+  position: absolute; font-size: clamp(20px,3vw,36px);
+  animation: fishSwim linear infinite;
+}
+@keyframes fishSwim { 0%{transform:translateX(-20vw)} 100%{transform:translateX(120vw)} }
+.env-ocean .fish-1 { top:25%; animation-duration:14s; animation-delay:-3s; }
+.env-ocean .fish-2 { top:45%; animation-duration:18s; animation-delay:-8s; font-size:clamp(14px,2vw,22px); }
+.env-ocean .fish-3 { top:65%; animation-duration:11s; animation-delay:-5s; transform:scaleX(-1); }
+/* Bubbles */
+.env-ocean .bubble {
+  position: absolute; border-radius: 50%; border: 1.5px solid rgba(100,200,255,.5);
+  background: rgba(100,200,255,.08);
+  animation: bubbleRise linear infinite;
+}
+@keyframes bubbleRise { 0%{transform:translateY(0) translateX(0);opacity:.8} 100%{transform:translateY(-80vh) translateX(20px);opacity:0} }
+/* Seabed */
+.env-ocean .seabed {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 14%;
+  background: linear-gradient(180deg, #1A3A1A 0%, #0A2A0A 100%);
+  border-radius: 30% 70% 0 0 / 20px 20px 0 0;
+}
+.env-ocean .sand {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 8%;
+  background: linear-gradient(180deg, #3A5A2A 0%, #2A3A1A 100%);
+}
+/* Deep glow */
+.env-ocean .deep-glow {
+  position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 30%; background: radial-gradient(ellipse, rgba(0,100,200,.15), transparent);
+  animation: deepPulse 5s ease-in-out infinite;
+}
+@keyframes deepPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* ══════════════════════════════════════════════════════════════
+   🌅  SAVANNA  — African sunset savanna
+══════════════════════════════════════════════════════════════ */
+.env-savanna {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #8B0000 0%, #C0392B 18%, #E74C3C 28%, #E67E22 45%, #F39C12 58%, #8B5A2B 75%, #3A1E08 100%);
+}
+.env-savanna .env-bg { position: absolute; inset: 0; }
+
+.env-savanna .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 62%;
+  background: linear-gradient(180deg, #7B0000 0%, #C0392B 25%, #E67E22 65%, transparent 100%);
+}
+.env-savanna .sun {
+  position: absolute; bottom: 36%; left: 50%; transform: translateX(-50%);
+  width: 72px; height: 72px;
+  background: radial-gradient(circle, #FFFDE7 0%, #FFD54F 35%, #FF8F00 65%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 40px 20px rgba(255,140,0,.5), 0 0 90px 45px rgba(255,87,34,.25);
+  animation: savannaSun 5s ease-in-out infinite alternate;
+}
+@keyframes savannaSun {
+  0%  { box-shadow: 0 0 40px 20px rgba(255,140,0,.5), 0 0 90px 45px rgba(255,87,34,.25); }
+  100%{ box-shadow: 0 0 65px 32px rgba(255,185,0,.65), 0 0 130px 65px rgba(255,120,34,.35); }
+}
+.env-savanna .horizon {
+  position: absolute; bottom: 34%; left: 0; right: 0; height: 5%;
+  background: linear-gradient(180deg, #2E5902 0%, #1A3800 100%);
+}
+.env-savanna .ground {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 36%;
+  background: linear-gradient(180deg, #5A3010 0%, #3A1E08 55%, #1A0C04 100%);
+}
+/* Acacia tree: crown on top, trunk below */
+.env-savanna .acacia {
+  position: absolute; bottom: 34%;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: bottom center;
+}
+.env-savanna .acacia-crown {
+  background: #0D2200; border-radius: 50% 50% 30% 30%;
+  flex-shrink: 0;
+}
+.env-savanna .acacia-trunk { background: #0D0806; border-radius: 3px; }
+
+/* Silhouetted wildlife on the horizon */
+.env-savanna .animal {
+  position: absolute; bottom: 35%;
+  font-size: clamp(18px, 2.8vw, 34px);
+  filter: brightness(0);
+  animation: savSway 6s ease-in-out infinite alternate;
+}
+@keyframes savSway { 0%{ transform: translateY(0); } 100%{ transform: translateY(-4px); } }
+
+.env-savanna .dust-haze {
+  position: absolute; bottom: 32%; left: 0; right: 0; height: 10%;
+  background: linear-gradient(180deg, transparent, rgba(210,130,40,.22), transparent);
+  animation: hazeShift 8s ease-in-out infinite alternate;
+}
+@keyframes hazeShift { 0%{ opacity: .4; } 100%{ opacity: .85; } }
+
+.env-savanna .dust {
+  position: absolute; border-radius: 50%;
+  background: rgba(200,110,25,.45); animation: dustFloat 10s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🏔️  KILIMANJARO  — Tanzania's great snow-capped peak
+══════════════════════════════════════════════════════════════ */
+.env-kili {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0D47A1 0%, #1565C0 20%, #42A5F5 50%, #90CAF9 65%, #5D7A2A 78%, #3A5A10 100%);
+}
+.env-kili .env-bg { position: absolute; inset: 0; }
+
+.env-kili .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 68%;
+  background: linear-gradient(180deg, #0D47A1 0%, #1565C0 35%, #42A5F5 80%, transparent 100%);
+}
+/* Large central mountain using clip-path */
+.env-kili .mountain {
+  position: absolute; bottom: 26%; left: 50%; transform: translateX(-50%);
+  width: min(420px, 80vw); height: 210px;
+  background: #7A6548;
+  clip-path: polygon(50% 0%, 2% 100%, 98% 100%);
+}
+/* Snow cap overlay */
+.env-kili .snow {
+  position: absolute; bottom: 26%; left: 50%; transform: translateX(-50%);
+  width: min(420px, 80vw); height: 210px;
+  background: rgba(235,245,255,.92);
+  clip-path: polygon(50% 0%, 33% 38%, 67% 38%);
+}
+/* Shoulder peaks */
+.env-kili .mountain-l {
+  position: absolute; bottom: 26%; left: 8%;
+  width: min(260px, 40vw); height: 140px;
+  background: #6B5A3A;
+  clip-path: polygon(48% 0%, 0% 100%, 96% 100%);
+}
+.env-kili .mountain-r {
+  position: absolute; bottom: 26%; right: 8%;
+  width: min(230px, 38vw); height: 120px;
+  background: #5A4A2E;
+  clip-path: polygon(52% 0%, 4% 100%, 100% 100%);
+}
+/* Clouds */
+.env-kili .cloud {
+  position: absolute; background: rgba(255,255,255,.82); border-radius: 50px;
+  animation: kiliCloud linear infinite;
+}
+.env-kili .cloud::before, .env-kili .cloud::after {
+  content: ''; position: absolute; background: rgba(255,255,255,.82); border-radius: 50%;
+}
+.env-kili .cloud-1 { top: 12%; width: 90px; height: 22px; animation-duration: 28s; animation-delay: -5s; left: -100px; }
+.env-kili .cloud-1::before { width: 44px; height: 36px; top: -18px; left: 12px; }
+.env-kili .cloud-1::after  { width: 32px; height: 28px; top: -12px; left: 44px; }
+.env-kili .cloud-2 { top: 22%; width: 70px; height: 18px; animation-duration: 38s; animation-delay: -14s; left: -80px; }
+.env-kili .cloud-2::before { width: 34px; height: 28px; top: -14px; left: 8px; }
+.env-kili .cloud-2::after  { width: 26px; height: 22px; top: -10px; left: 34px; }
+@keyframes kiliCloud { 0%{ transform: translateX(0); } 100%{ transform: translateX(120vw); } }
+
+/* Plains */
+.env-kili .plain {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 28%;
+  background: linear-gradient(180deg, #6B8E23 0%, #4A6820 50%, #2E4010 100%);
+}
+.env-kili .terrain {
+  position: absolute; bottom: 26%; left: 0; right: 0; height: 3%;
+  background: linear-gradient(180deg, #8B7320 0%, #5D7A2A 100%);
+}
+/* Animals on the plains */
+.env-kili .animal {
+  position: absolute; bottom: 27%;
+  font-size: clamp(16px, 2.2vw, 30px);
+  animation: kiliSway 9s ease-in-out infinite alternate;
+}
+@keyframes kiliSway { 0%{ transform: translateY(0); } 100%{ transform: translateY(-5px); } }
+
+/* Birds in the sky */
+.env-kili .bird {
+  position: absolute; font-size: clamp(14px, 1.8vw, 24px);
+  animation: birdFly linear infinite;
+}
+@keyframes birdFly {
+  0%  { transform: translateX(-15vw) translateY(0); }
+  100%{ transform: translateX(120vw) translateY(-25px); }
+}
+.env-kili .bird-1 { top: 14%; animation-duration: 22s; animation-delay: -4s; }
+.env-kili .bird-2 { top: 20%; animation-duration: 30s; animation-delay: -12s; font-size: clamp(10px,1.4vw,18px); }
+
+/* Snow wisps */
+.env-kili .wisp {
+  position: absolute; border-radius: 50%;
+  background: rgba(220,235,255,.5); animation: wispFloat 12s ease-in-out infinite;
+}
+@keyframes wispFloat {
+  0%  { transform: translate(0,0); opacity: 0; }
+  20% { opacity: .7; }
+  80% { opacity: .4; }
+  100%{ transform: translate(40px,-90px); opacity: 0; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   🏝️  ZANZIBAR  — Tropical beach paradise
+══════════════════════════════════════════════════════════════ */
+.env-zanzibar {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0277BD 0%, #0288D1 22%, #4FC3F7 42%, #00BCD4 55%, #00838F 72%, #F5DEB3 84%, #D4A954 100%);
+}
+.env-zanzibar .env-bg { position: absolute; inset: 0; }
+
+.env-zanzibar .sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 50%;
+  background: linear-gradient(180deg, #01579B 0%, #0288D1 45%, #4FC3F7 85%, transparent 100%);
+}
+.env-zanzibar .sun {
+  position: absolute; top: 7%; right: 20%;
+  width: 58px; height: 58px;
+  background: radial-gradient(circle, #FFFFFF 0%, #FFE082 38%, #FFB300 68%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px 14px rgba(255,210,50,.45);
+  animation: zanSunShine 5s ease-in-out infinite alternate;
+}
+@keyframes zanSunShine {
+  0%  { box-shadow: 0 0 30px 14px rgba(255,210,50,.45); }
+  100%{ box-shadow: 0 0 55px 28px rgba(255,230,80,.65); }
+}
+/* Ocean body */
+.env-zanzibar .ocean {
+  position: absolute; bottom: 13%; left: 0; right: 0; height: 48%;
+  background: linear-gradient(180deg, #00BCD4 0%, #00838F 45%, #004D54 100%);
+}
+/* Surface shimmer line */
+.env-zanzibar .ocean-surface {
+  position: absolute; bottom: 58%; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.35) 30%, transparent 50%, rgba(255,255,255,.25) 70%, transparent 100%);
+  animation: zanShimmer 5s linear infinite;
+  background-size: 200% 100%;
+}
+@keyframes zanShimmer { 0%{ background-position: 200% 0; } 100%{ background-position: -200% 0; } }
+
+/* Light rays through water */
+.env-zanzibar .ray {
+  position: absolute; top: 49%; width: 2.5%; height: 38%;
+  background: linear-gradient(180deg, rgba(255,255,255,.28), transparent);
+  transform-origin: top center;
+  animation: zanRay 4s ease-in-out infinite alternate;
+}
+@keyframes zanRay { 0%{ opacity: .4; transform: skewX(-6deg); } 100%{ opacity: .8; transform: skewX(6deg); } }
+.env-zanzibar .ray-1 { left: 8%;  animation-delay: 0s; }
+.env-zanzibar .ray-2 { left: 24%; animation-delay: .7s; }
+.env-zanzibar .ray-3 { left: 52%; animation-delay: 1.3s; }
+.env-zanzibar .ray-4 { left: 72%; animation-delay: 2s; }
+
+/* Sandy beach */
+.env-zanzibar .beach {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 15%;
+  background: linear-gradient(180deg, #F5DEB3 0%, #E6C88A 55%, #C49040 100%);
+}
+.env-zanzibar .beach::before {
+  content: ''; position: absolute; top: -6px; left: 0; right: 0; height: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.28), transparent);
+  border-radius: 50% 50% 0 0;
+}
+/* Waves on beach */
+.env-zanzibar .wave {
+  position: absolute; left: 0; right: 0; height: 8px;
+  border-radius: 50%; background: rgba(255,255,255,.2);
+  animation: zanWave 5s ease-in-out infinite;
+}
+.env-zanzibar .wave-1 { bottom: 15%; animation-delay: 0s; }
+.env-zanzibar .wave-2 { bottom: 14%; animation-delay: 1.5s; opacity: .6; }
+@keyframes zanWave { 0%{ transform: translateX(-4%) scaleY(1); } 50%{ transform: translateX(4%) scaleY(1.4); } 100%{ transform: translateX(-4%) scaleY(1); } }
+
+/* Dhow (traditional Zanzibar sailing boat) */
+.env-zanzibar .dhow {
+  position: absolute; font-size: clamp(26px, 3.8vw, 46px);
+  animation: dhowBob 4s ease-in-out infinite alternate;
+}
+@keyframes dhowBob { 0%{ transform: translateY(0) rotate(-1.5deg); } 100%{ transform: translateY(-7px) rotate(1.5deg); } }
+
+/* Palm trees */
+.env-zanzibar .palm {
+  position: absolute; bottom: 12%; font-size: clamp(30px, 4.5vw, 56px);
+  animation: palmSway 6s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+@keyframes palmSway { 0%{ transform: rotate(-4deg); } 100%{ transform: rotate(4deg); } }
+
+/* ══════════════════════════════════════════════════════════════
+   SHARED ENVIRONMENT OVERLAYS
+══════════════════════════════════════════════════════════════ */
+/* Dark content overlay so UI stays readable */
+.env-content-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  background: rgba(0,0,0,.15);
+}
