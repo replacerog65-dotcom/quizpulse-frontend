@@ -9,7 +9,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import QRCodeLib from 'qrcode'
 
-const JOIN_URL = 'localhost:3000/play'
+const JOIN_URL = `${window.location.origin}/play`
 import { LIVE_ENVIRONMENTS } from '../../utils/quizData'
 import {
   createSession, pushQuestion, revealResults,
