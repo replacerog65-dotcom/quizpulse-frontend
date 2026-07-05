@@ -1,7 +1,7 @@
 // src/pages/student/StudentGame.jsx  →  /play/game
 // Full Kahoot-like student game screen:
 // • Real environment backgrounds
-// • 4 colored buttons only (NO question text)
+// • Question text shown on-screen + 4 colored answer buttons
 // • Game toolbar: 🔊 Sound + 10 emoji reactions + score — always visible
 // • Avatar with accessories fitted to correct positions
 // • Confetti on correct, sad animation on wrong
@@ -1198,8 +1198,19 @@ export default function StudentGame() {
                 🗳️ Participation — no points awarded
               </div>
             )}
-            {/* "Look at the screen" banner — hidden for types where students interact directly on their phone */}
-            {!['pin','drop','puzzle','matching','fill_blank','drag_text','numeric','type','scale','brain'].includes(curQ?.type) && !COLLECTION_TYPES.has(curQ?.type) && (
+            {/* Question text — shown on the student's own screen (drag_text renders
+                its passage inside the answer panel, so skip it there) */}
+            {curQ?.text && curQ.type !== 'drag_text' ? (
+              <div style={{
+                background:'rgba(0,0,0,.5)', padding:'14px 18px', textAlign:'center',
+                fontFamily:'Lexend', fontWeight:800, fontSize:'clamp(16px,4.5vw,22px)', color:'#fff',
+                lineHeight:1.35, flexShrink:0, borderBottom:'1px solid rgba(255,255,255,.08)',
+                maxHeight:'26vh', overflowY:'auto',
+              }}>
+                {curQ.text}
+              </div>
+            ) : curQ?.type !== 'drag_text' && !COLLECTION_TYPES.has(curQ?.type) && (
+              /* Fallback when a question has no text of its own */
               <div style={{
                 background:'rgba(0,0,0,.45)', padding:'10px 20px', textAlign:'center',
                 fontFamily:'Lexend', fontWeight:700, fontSize:12, color:'rgba(255,255,255,.85)',

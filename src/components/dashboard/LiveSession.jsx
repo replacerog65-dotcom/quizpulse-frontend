@@ -856,7 +856,7 @@ export default function LiveSession({ quiz, onClose, toast }) {
         {isImgOpt ? (
           <img src={opt.url} alt={opt.name || ''} style={{ height:50, maxWidth:100, objectFit:'cover', borderRadius:8, border:'2px solid rgba(255,255,255,.5)', position:'relative', zIndex:1, flexShrink:0 }}/>
         ) : (
-          <span style={{ flex:1, fontFamily:'Lexend', fontWeight:700, fontSize:15, color:'#fff', position:'relative', zIndex:1 }}>{opt}</span>
+          <span style={{ flex:1, fontFamily:'Lexend', fontWeight:700, fontSize:'clamp(16px,1.6vw,20px)', color:'#fff', position:'relative', zIndex:1 }}>{opt}</span>
         )}
         {phase==='reveal' && (
           <div style={{ display:'flex', alignItems:'center', gap:6, marginLeft:'auto', position:'relative', zIndex:1, flexShrink:0 }}>
@@ -1021,7 +1021,7 @@ export default function LiveSession({ quiz, onClose, toast }) {
               </span>
               <TimerBar timeLimit={q.timeLimit || q.time_limit || 30} start={session?.questionStart||Date.now()} onExpire={reveal}/>
             </div>
-            <div style={{ fontFamily:'Lexend', fontSize:'clamp(18px,2.5vw,28px)', fontWeight:800, color:'var(--text)', lineHeight:1.3 }}>
+            <div style={{ fontFamily:'Lexend', fontSize:'clamp(24px,3.4vw,40px)', fontWeight:800, color:'var(--text)', lineHeight:1.3 }}>
               {q.text}
             </div>
             {q.media?.url && (
@@ -1119,7 +1119,7 @@ export default function LiveSession({ quiz, onClose, toast }) {
       <div style={{ flex:1, display:'flex', gap:16, padding:'20px 24px', overflow:'auto' }}>
         <div style={{ flex:1, display:'flex', flexDirection:'column', gap:14 }}>
           <div style={{ background:'rgba(255,255,255,.95)', borderRadius:'var(--r-xl)', padding:'20px 28px', boxShadow:'0 20px 60px rgba(0,0,0,.4)' }}>
-            <div style={{ fontFamily:'Lexend', fontSize:'clamp(16px,2vw,22px)', fontWeight:800, color:'var(--text)', textAlign:'center', marginBottom:16 }}>
+            <div style={{ fontFamily:'Lexend', fontSize:'clamp(20px,2.8vw,30px)', fontWeight:800, color:'var(--text)', textAlign:'center', marginBottom:16 }}>
               {q.text}
             </div>
             {/* Reveal: type-aware results display */}
