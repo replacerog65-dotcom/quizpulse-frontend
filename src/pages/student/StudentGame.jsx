@@ -283,17 +283,19 @@ function MCQButtons({ q, onPick }) {
     <div style={{ flex:1, display:'grid', gridTemplateColumns:'1fr 1fr', gridTemplateRows: n>2?'1fr 1fr':'1fr', gap:0 }}>
       {visibleButtons.map(({ a, i, opt }) => {
         const imgUrl = isImageChoice && opt && typeof opt === 'object' ? opt.url : null
+        const label  = typeof opt === 'string' ? opt : (opt?.name || '')
         return (
           <button key={i} onClick={() => onPick(i, i)}
             style={{
               display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
-              gap:10, border:'none', cursor:'pointer', position:'relative', overflow:'hidden',
+              gap:12, border:'none', cursor:'pointer', position:'relative', overflow:'hidden',
+              padding:'8px 14px',
               background: a.color, transition:'all .18s cubic-bezier(.34,1.56,.64,1)',
               WebkitTapHighlightColor:'transparent',
             }}
             onMouseDown={e => e.currentTarget.style.transform='scale(.93)'}
             onMouseUp={e   => e.currentTarget.style.transform='scale(1)'}
-            aria-label={a.label}>
+            aria-label={label || a.label}>
             {imgUrl ? (
               <>
                 {/* Image fills the button, shape overlaid */}
@@ -303,8 +305,19 @@ function MCQButtons({ q, onPick }) {
                 </span>
               </>
             ) : (
-              <span style={{ fontSize:'clamp(40px,10vw,72px)', filter:'drop-shadow(0 3px 6px rgba(0,0,0,.25))', lineHeight:1 }}>
+              <span style={{ fontSize:'clamp(28px,6vw,48px)', filter:'drop-shadow(0 3px 6px rgba(0,0,0,.25))', lineHeight:1 }}>
                 {a.shape}
+              </span>
+            )}
+            {/* Answer text so students can answer from their own screen */}
+            {label && (
+              <span style={{
+                position:'relative', zIndex:1, fontFamily:'Lexend', fontWeight:800,
+                fontSize:'clamp(15px,3.2vw,24px)', color:'#fff', lineHeight:1.25,
+                textAlign:'center', textShadow:'0 2px 6px rgba(0,0,0,.55)',
+                maxWidth:'94%', wordBreak:'break-word',
+              }}>
+                {label}
               </span>
             )}
           </button>
@@ -1263,6 +1276,8 @@ export default function StudentGame() {
                   <div style={{ fontSize:14, color:'rgba(255,255,255,.7)' }}>Waiting for other players…</div>
                   {chosen !== null && chosen !== -1 && (() => {
                     const isMcqIdx = typeof chosen === 'number' && ANS[chosen]
+                    const rawOpt   = isMcqIdx ? curQ?.options?.[chosen] : null
+                    const optText  = typeof rawOpt === 'string' ? rawOpt : (rawOpt?.name || '')
                     return (
                       <div style={{
                         display:'flex', alignItems:'center', gap:14, padding:'16px 28px',
@@ -1273,7 +1288,7 @@ export default function StudentGame() {
                         maxWidth:340, wordBreak:'break-word',
                       }}>
                         {isMcqIdx
-                          ? <><span style={{ fontSize:32 }}>{ANS[chosen].shape}</span><span>Your answer: {ANS[chosen].label}</span></>
+                          ? <><span style={{ fontSize:32 }}>{ANS[chosen].shape}</span><span>Your answer: {optText || ANS[chosen].label}</span></>
                           : <span>Your answer: {String(chosen).slice(0, 80)}</span>}
                       </div>
                     )
