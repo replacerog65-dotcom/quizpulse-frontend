@@ -357,9 +357,20 @@ const SESSION_PUSH_EVENTS = [
 ]
 
 /* Safety-net poll interval. Real-time updates come from WebSocket push below;
-   this slow poll only covers missed events, reconnects, or a downed socket.
+   this slow poll only covers missed events while the socket is healthy.
    (Was 1.5s of constant polling — the per-student load that didn't scale.) */
 const FALLBACK_POLL_MS = 10000
+
+/* Degraded-mode poll interval, used while the WebSocket is NOT connected
+   (Reverb down, blocked by a proxy, or still connecting). Fast enough that
+   students still see the instructor advance in near-real-time. */
+const DISCONNECTED_POLL_MS = 2000
+
+/* True when the underlying Pusher/Reverb socket is currently connected. */
+function echoConnected() {
+  try { return getEcho().connector?.pusher?.connection?.state === 'connected' }
+  catch (_) { return false }
+}
 
 /**
  * Keeps session state fresh, driven primarily by WebSocket push.
@@ -404,12 +415,21 @@ export function useSessionPoll(pin, onUpdate) {
     const onPush = () => { if (!cancelled) setTimeout(refresh, Math.random() * 400) }
     SESSION_PUSH_EVENTS.forEach(evt => channel.listen(`.${evt}`, onPush))
 
-    // FALLBACK: slow poll catches anything the socket missed.
-    const timer = setInterval(refresh, FALLBACK_POLL_MS)
+    // FALLBACK: self-scheduling poll. Slow while the socket is healthy (it only
+    // covers missed events), fast while the socket is down/connecting so the
+    // session still feels real-time when push isn't available.
+    let timeoutId = null
+    const loop = async () => {
+      if (cancelled) return
+      await refresh()
+      if (cancelled) return
+      timeoutId = setTimeout(loop, echoConnected() ? FALLBACK_POLL_MS : DISCONNECTED_POLL_MS)
+    }
+    timeoutId = setTimeout(loop, echoConnected() ? FALLBACK_POLL_MS : DISCONNECTED_POLL_MS)
 
     return () => {
       cancelled = true
-      clearInterval(timer)
+      clearTimeout(timeoutId)
       try { getEcho().leaveChannel(channelName) } catch (_) { /* noop */ }
     }
   }, [pin])
