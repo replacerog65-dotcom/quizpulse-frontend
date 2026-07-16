@@ -5,6 +5,24 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import '../styles/Home.css'
 
+const MARQUEE_ITEMS = [
+  '⚡ Unlimited Quizzes','🎯 No Student Registration','🧩 Puzzle Quizzes','✅ True or False',
+  '🔢 PIN Quiz','📱 Works on Any Device','🏆 Live Leaderboard','♾️ Always Free','⚡ Speed Rounds',
+  '🔵 Multiple Choice','✏️ Fill the Blank','🎓 10,000+ Templates',
+]
+
+/* ── Marquee (scrolls left → right) ──────────────────────── */
+function MarqueeTicker() {
+  const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
+  return (
+    <div className="marquee-wrap">
+      <div className="marquee-track">
+        {doubled.map((item, i) => <span key={i} className="marquee-item">{item}</span>)}
+      </div>
+    </div>
+  )
+}
+
 /* ── Tiny cursor glow (subtle, not distracting) ─────────── */
 function CursorGlow() {
   useEffect(() => {
@@ -47,7 +65,7 @@ export default function Home() {
   })
 
   return (
-    <>
+    <div className="landing-page">
       <CursorGlow />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -180,6 +198,14 @@ export default function Home() {
         </div>
       </section>
 
+      <MarqueeTicker/>
+
+      {/* ── FOOTER ───────────────────────────────────────────── */}
+      <footer className="simple-footer">
+        <span className="simple-footer-logo">⚡ Gamified<strong>Quiz</strong></span>
+        <span className="simple-footer-copy">© 2026 GamifiedQuiz · Free forever · No subscriptions</span>
+      </footer>
+
       <style>{`
         @keyframes heroFloat { 0%{transform:translateY(0);opacity:.3} 100%{transform:translateY(-18px);opacity:.7} }
         @keyframes gridDrift  { 0%{background-position:0 0} 100%{background-position:50px 50px} }
@@ -187,6 +213,6 @@ export default function Home() {
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.75)} }
         @keyframes float  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
       `}</style>
-    </>
+    </div>
   )
 }

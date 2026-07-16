@@ -2,14 +2,17 @@
    Home.css — Landing page
    ============================================================ */
 
+/* ── Landing page shell (single viewport, no scroll) ─────── */
+.landing-page { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
 /* ── Hero ─────────────────────────────────────────── */
 .hero {
   width: 100%; min-height: 100vh;
   background: linear-gradient(135deg, #002D70 0%, #003E85 30%, #0057B8 65%, #0A6DD4 100%);
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; padding-top: 80px;
+  display: flex; flex-direction: column; padding-top: 64px;
 }
-.hero.hero-only { height: 100vh; }
+.hero.hero-only { height: auto; min-height: 0; flex: 1 1 auto; }
 .hero-only .hero-content { justify-content: center; }
 .hero-bg   { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hero-wave { position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); }
@@ -17,7 +20,7 @@
 
 .hero-content {
   flex: 1; display: flex; align-items: center; gap: 64px;
-  max-width: 1280px; margin: 0 auto; padding: 64px 40px 48px;
+  max-width: 1280px; margin: 0 auto; padding: 32px 40px 24px;
   position: relative; z-index: 2; flex-wrap: wrap;
 }
 .hero-left  { flex: 1 1 480px; max-width: 600px; }
@@ -27,18 +30,18 @@
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
   color: rgba(255,255,255,.92); font-size: 13px; font-weight: 600;
-  padding: 7px 18px; border-radius: 100px; margin-bottom: 24px;
+  padding: 7px 18px; border-radius: 100px; margin-bottom: 16px;
 }
 .hero-title {
   font-family: var(--font-disp);
-  font-size: clamp(38px, 5.5vw, 66px);
-  font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 22px;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 16px;
 }
 .hero-accent { color: #F5A623; }
-.hero-sub    { font-size: 17px; color: rgba(255,255,255,.82); margin-bottom: 36px; line-height: 1.78; max-width: 520px; }
+.hero-sub    { font-size: 16px; color: rgba(255,255,255,.82); margin-bottom: 22px; line-height: 1.65; max-width: 520px; }
 
-.pin-join-box   { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-lg); padding: 22px 24px; margin-bottom: 28px; }
-.pin-join-label { font-size: 11px; font-weight: 800; color: #F5A623; text-transform: uppercase; letter-spacing: .10em; margin-bottom: 12px; }
+.pin-join-box   { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-lg); padding: 16px 20px; margin-bottom: 18px; }
+.pin-join-label { font-size: 11px; font-weight: 800; color: #F5A623; text-transform: uppercase; letter-spacing: .10em; margin-bottom: 8px; }
 .pin-join-row   { display: flex; gap: 10px; }
 .pin-input-hero {
   flex: 1; background: #fff; border: none; border-radius: var(--r-sm);
@@ -54,7 +57,7 @@
 .pin-go-btn:hover:not(:disabled) { background: #D4891A; color: #fff; }
 .pin-go-btn:disabled { opacity: .45; cursor: not-allowed; }
 
-.hero-cta   { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.hero-cta   { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .hero-pill  { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.20); color: rgba(255,255,255,.85); font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 100px; }
 
@@ -77,10 +80,21 @@
 .pin-badge-lbl { font-size: 9px; font-weight: 800; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
 .pin-badge-val { font-family: var(--font-disp); font-size: 18px; font-weight: 800; color: var(--blue); letter-spacing: 4px; }
 
-/* Marquee */
-.marquee-wrap  { width: 100%; overflow: hidden; background: rgba(0,0,0,.22); border-top: 1px solid rgba(255,255,255,.08); padding: 11px 0; position: relative; z-index: 2; }
-.marquee-track { display: flex; width: max-content; }
+/* Marquee — scrolls left → right */
+.marquee-wrap  { width: 100%; flex: 0 0 auto; overflow: hidden; background: rgba(0,0,0,.22); border-top: 1px solid rgba(255,255,255,.08); padding: 11px 0; position: relative; z-index: 2; }
+.marquee-track { display: flex; width: max-content; animation: marqueeLTR 26s linear infinite; }
 .marquee-item  { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.72); padding: 0 28px; border-right: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+@keyframes marqueeLTR { from { transform: translateX(-50%); } to { transform: translateX(0%); } }
+
+/* Simple footer */
+.simple-footer {
+  flex: 0 0 auto; width: 100%; background: var(--blue-dk);
+  padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.08);
+}
+.simple-footer-logo { font-family: var(--font-disp); font-size: 15px; font-weight: 700; color: #fff; }
+.simple-footer-logo strong { color: var(--gold); }
+.simple-footer-copy { font-size: 12px; color: rgba(255,255,255,.55); }
 
 /* Stats */
 .hero-stats { width: 100%; background: rgba(0,0,0,.25); border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
