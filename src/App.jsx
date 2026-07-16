@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
-import Footer from './components/Footer'
 import Home            from './pages/Home'
 import Login           from './pages/Login'
 import Signup          from './pages/Signup'
@@ -46,7 +45,6 @@ function StudentRoute({ children }) {
 }
 
 const STANDALONE  = ['/dashboard', '/play', '/login', '/signup', '/forgot-password', '/reset-password']
-const SHOW_FOOTER = ['/']
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -57,7 +55,6 @@ function ScrollTop() {
 export default function App() {
   const { pathname } = useLocation()
   const isStandalone = STANDALONE.some(p => pathname.startsWith(p))
-  const showFooter   = SHOW_FOOTER.includes(pathname)
 
   return (
     <>
@@ -92,7 +89,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
-      {!isStandalone && showFooter && <Footer />}
     </>
   )
 }

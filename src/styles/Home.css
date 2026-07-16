@@ -9,6 +9,8 @@
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; padding-top: 80px;
 }
+.hero.hero-only { height: 100vh; }
+.hero-only .hero-content { justify-content: center; }
 .hero-bg   { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hero-wave { position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); }
 .hero-dot  { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.18); }
@@ -140,7 +142,8 @@
 /* ── Responsive ───────────────────────────────────── */
 @media (max-width: 1024px) { .quiz-types-grid { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 768px) {
-  .hero-content { padding: 48px 20px 36px; flex-direction: column; gap: 40px; }
+  .hero-content { width: 100%; padding: 48px 20px 36px; flex-direction: column; gap: 40px; }
+  .hero-left    { width: 100%; min-width: 0; }
   .hero-right   { display: none; }
   .hero-stats   { flex-wrap: wrap; }
   .hero-stat    { padding: 20px 32px; }
@@ -151,7 +154,7 @@
 @media (max-width: 480px) {
   .pin-join-row { flex-direction: column; }
   .hero-cta     { flex-direction: column; }
-  .hero-cta .btn { width: 100%; }
+  .hero-cta .btn { width: 100%; white-space: normal; }
   .footer-grid  { grid-template-columns: 1fr; }
 }
 

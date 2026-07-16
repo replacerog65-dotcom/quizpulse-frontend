@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, useLocation, Link } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 import './Navbar.css'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const navigate  = useNavigate()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -16,16 +15,6 @@ export default function Navbar() {
 
   useEffect(() => setMenuOpen(false), [pathname])
 
-  const scrollTo = (id) => {
-    setMenuOpen(false)
-    if (pathname !== '/') {
-      navigate('/')
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 350)
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   const isHome = pathname === '/'
 
   return (
@@ -35,12 +24,6 @@ export default function Navbar() {
           <span className="logo-bolt">⚡</span>
           <span className="logo-text">Gamified<strong>Quiz</strong></span>
         </Link>
-
-        <nav className="nav-links">
-          <button className="nav-link" onClick={() => scrollTo('how')}>How It Works</button>
-          <button className="nav-link" onClick={() => scrollTo('quizzes')}>Quiz Types</button>
-          <button className="nav-link" onClick={() => scrollTo('faq')}>FAQ</button>
-        </nav>
 
         <div className="nav-actions">
           <Link to="/play"   className="nav-btn-join">Join Quiz</Link>
@@ -54,9 +37,6 @@ export default function Navbar() {
 
       {menuOpen && (
         <div className="mobile-menu">
-          <button className="mob-link" onClick={() => scrollTo('how')}>How It Works</button>
-          <button className="mob-link" onClick={() => scrollTo('quizzes')}>Quiz Types</button>
-          <button className="mob-link" onClick={() => scrollTo('faq')}>FAQ</button>
           <div className="mob-actions">
             <Link to="/play"      className="btn btn-primary btn-full" onClick={() => setMenuOpen(false)}>Join a Quiz</Link>
             <Link to="/login"     className="btn btn-outline btn-full" onClick={() => setMenuOpen(false)}>Login</Link>
